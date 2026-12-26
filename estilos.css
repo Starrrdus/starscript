@@ -1,0 +1,253 @@
+/* Paleta: para cambiar los colores de la app, basta con editar estas líneas. */
+:root {
+  color-scheme: dark;
+  --fondo: #000000;
+  --caja: #161616;
+  --campo: #262626;
+  --texto: #ffffff;
+  --suave: #b4b4b4;
+  --borde: #7d7d7d;
+  --fuerte: #ffffff;
+  --radio: .75rem;
+}
+
+/* Color del circulito de cada estado: frases y guiones usan los mismos. */
+[data-estado="idea"], [data-estado="borrador"] { --punto: #ffffff; }
+[data-estado="lista"], [data-estado="listo"] { --punto: #ff9a2e; }
+[data-estado="grabado"] { --punto: #4da3ff; }
+[data-estado="publicada"], [data-estado="publicado"] { --punto: #35c76b; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0 auto;
+  max-width: 36rem;
+  padding: 0 .75rem 4rem;
+  background: var(--fondo);
+  color: var(--texto);
+  /* La letra propia de cada aparato: Roboto en Android, Segoe UI en Windows. */
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+header { display: flex; align-items: center; justify-content: space-between; padding: .5rem 0; }
+h1, h2 { margin: 0; font-weight: 700; line-height: 1.2; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.25rem; margin-bottom: .75rem; }
+label { display: block; margin: 1rem 0 .25rem; color: var(--suave); font-size: .9375rem; }
+
+textarea, input, select {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: .6rem .75rem;
+  border: 1px solid var(--borde);
+  border-radius: .5rem;
+  background: var(--campo);
+  color: var(--texto);
+  font: inherit;
+}
+textarea { resize: vertical; }
+::placeholder { color: var(--suave); opacity: 1; }
+
+button {
+  min-height: 3rem;
+  padding: .5rem .9rem;
+  border: 0;
+  border-radius: .5rem;
+  background: var(--campo);
+  color: var(--fuerte);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.principal { background: var(--fuerte); color: var(--fondo); }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--fuerte); outline-offset: 2px; }
+.ancho { width: 100%; margin-top: .5rem; }
+
+.fila { display: flex; gap: .5rem; margin-top: .75rem; }
+.fila button { flex: 1; padding: .5rem; }
+.nota { margin: .4rem 0 0; color: var(--suave); font-size: .9375rem; }
+.nota.bien { color: var(--fuerte); font-weight: 700; }
+
+/* Cada parte de la pantalla es una caja sobre el fondo oscuro. */
+header button, #captura, nav button, #buscador, #abrir-pegar, article { background: var(--caja); border-radius: var(--radio); }
+#captura { padding: .75rem; }
+#captura-texto { field-sizing: content; max-height: 40dvh; resize: none; }
+
+#herramientas { display: flex; gap: .5rem; }
+#buscador { flex: 1; min-width: 0; border-color: transparent; }
+#abrir-pegar { flex: none; font-size: .9375rem; }
+
+/* Punto naranja: hace una semana o más que no se respalda. */
+.pendiente::before {
+  content: "";
+  display: inline-block;
+  width: .6rem;
+  height: .6rem;
+  margin-right: .5rem;
+  border-radius: 50%;
+  background: #ff9a2e;
+}
+
+nav { display: flex; gap: .5rem; margin: .75rem 0 .5rem; }
+nav button { flex: 1; }
+nav button[aria-current] { background: var(--fuerte); color: var(--fondo); }
+
+article { margin-top: .6rem; padding: .85rem; }
+.abrir { display: block; width: 100%; padding: 0; background: transparent; color: var(--texto); font-weight: 400; text-align: left; }
+.texto {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+}
+.datos { display: block; margin-top: .35rem; color: var(--suave); font-size: .9375rem; overflow-wrap: anywhere; }
+.hashtags { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .4rem; color: var(--suave); font-size: .9375rem; }
+.hashtags span { min-width: 0; overflow-wrap: anywhere; }
+.hashtags button { flex: none; font-size: .9375rem; }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .6rem; }
+.acciones button, .acciones select { font-size: .9375rem; font-weight: 700; }
+.acciones select {
+  width: auto;
+  padding: 0 1.9rem 0 .75rem;
+  appearance: none;
+  field-sizing: content;
+  background: var(--campo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23ffffff' stroke-width='1.5'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E") no-repeat right .75rem center;
+}
+#vacio { margin: 2rem 0; }
+
+/* Una sola fila: si no caben todos, se desliza con el dedo. */
+#filtro { display: flex; gap: .375rem; margin: 0 -.75rem .5rem; padding: 0 .75rem; overflow-x: auto; scrollbar-width: none; }
+#filtro button {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: .5rem;
+  background: var(--caja);
+  font-size: .875rem;
+}
+#filtro button[aria-pressed="true"] { background: var(--fuerte); color: var(--fondo); }
+
+.estado { position: relative; }
+.acciones .estado { margin-right: auto; }
+#filtro [data-estado]::before, .estado[data-estado]::before, option[data-estado]::before {
+  content: "";
+  flex: none;
+  width: .7rem;
+  height: .7rem;
+  margin-right: .4rem;
+  border-radius: 50%;
+  background: var(--punto);
+  box-shadow: 0 0 0 1px var(--borde);
+}
+.estado[data-estado]::before { position: absolute; z-index: 1; top: calc(50% - .35rem); left: .75rem; pointer-events: none; }
+
+/* Menú que se abre al cambiar el estado o el pilar.
+   Si el navegador es antiguo, muestra el menú normal de Android. */
+@supports (appearance: base-select) {
+  select, .acciones select, ::picker(select) { appearance: base-select; }
+  select { display: flex; align-items: center; justify-content: space-between; }
+  .acciones select { gap: .4rem; padding: 0 .6rem; background: var(--campo); }
+  select::picker-icon { color: var(--fuerte); font-size: .75rem; transition: rotate .15s; }
+  select:open { border-color: var(--fuerte); }
+  select:open::picker-icon { rotate: 180deg; }
+
+  ::picker(select) {
+    min-width: 12rem;
+    margin: .4rem 0;
+    padding: .4rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--caja);
+    box-shadow: 0 .75rem 2rem rgb(0 0 0 / .55);
+  }
+  option {
+    min-height: 3rem;
+    padding: .5rem .75rem;
+    border-radius: .5rem;
+    color: var(--texto);
+    white-space: normal;
+  }
+  option:hover, option:focus-visible { outline: 0; background: var(--campo); }
+  option:checked { background: var(--fuerte); color: var(--fondo); font-weight: 700; }
+  option:checked:focus-visible { outline: 2px solid var(--fondo); outline-offset: -4px; }
+  option::checkmark { order: 1; margin-left: auto; }
+}
+.estado[data-estado] select { padding-left: 1.9rem; }
+@media (prefers-reduced-motion: reduce) { select::picker-icon { transition: none; } }
+
+dialog {
+  width: min(34rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: 1.25rem;
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--radio);
+  background: var(--caja);
+  color: var(--texto);
+}
+dialog::backdrop { background: rgb(0 0 0 / .75); }
+.cabecera { display: flex; align-items: center; justify-content: space-between; }
+.cabecera h2 { margin: 0; }
+#editor-texto { field-sizing: content; min-height: 5.5rem; max-height: 50dvh; }
+#editor-nota { margin: 0 0 .5rem; }
+#borrar { margin-top: 1.25rem; color: #ff9d94; }
+dialog p { margin: 0 0 .75rem; }
+dialog > [data-cerrar] { margin-top: 1rem; }
+#pegar-previa { margin: .75rem 0 0; padding: 0; list-style: none; }
+#pegar-previa li {
+  margin-bottom: .5rem;
+  padding: .6rem .75rem;
+  border-radius: .5rem;
+  background: var(--campo);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+#aviso {
+  inset: auto 1rem 1.5rem;
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  margin: 0 auto;
+  padding: .75rem 1rem;
+  border: 0;
+  border-radius: .5rem;
+  background: var(--texto);
+  color: var(--fondo);
+}
+
+/* Teléfono: secciones abajo, cerca del pulgar, y editor a pantalla completa. */
+@media (max-width: 600px) {
+  body { padding-bottom: 6rem; }
+  nav {
+    position: fixed;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    margin: 0;
+    padding: .5rem .75rem;
+    border-top: 1px solid var(--campo);
+    background: var(--fondo);
+  }
+  #captura-texto { max-height: 30dvh; } /* deja ver los botones con el teclado abierto */
+  #filtro { gap: .25rem; margin-top: .6rem; }
+  #filtro button { padding: .5rem .4rem; } /* el último filtro se asoma: invita a deslizar */
+  #aviso { bottom: 5rem; }
+  #editor {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: .75rem;
+    border-radius: 0;
+  }
+}

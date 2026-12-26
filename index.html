@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StarScript</title>
+  <meta name="description" content="Frases y guiones de Umbral">
+  <meta name="theme-color" content="#000000">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="iconos/icono-192.png">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <h1>StarScript</h1>
+    <button type="button" id="abrir-respaldo" class="discreto">Respaldo</button>
+  </header>
+
+  <main>
+    <form id="captura">
+      <textarea id="captura-texto" rows="1" aria-label="Nueva idea" placeholder="Escribe una idea nueva"></textarea>
+      <div id="captura-acciones" hidden>
+        <p id="captura-nota" class="nota"></p>
+        <div class="fila">
+          <button type="submit" value="frase" class="principal">Guardar frase</button>
+          <button type="submit" value="guion" class="principal">Guardar guion</button>
+        </div>
+      </div>
+    </form>
+
+    <nav aria-label="Secciones">
+      <button type="button" data-seccion="frase">Frases <span></span></button>
+      <button type="button" data-seccion="guion">Guiones <span></span></button>
+    </nav>
+
+    <div id="filtro" role="group" aria-label="Filtrar por estado"></div>
+
+    <div id="herramientas">
+      <input type="search" id="buscador" aria-label="Buscar" autocomplete="off">
+      <button type="button" id="abrir-pegar">Pegar varias</button>
+    </div>
+
+    <div id="lista"></div>
+    <p id="vacio" hidden></p>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-titulo">
+    <div class="cabecera">
+      <h2 id="editor-titulo"></h2>
+      <button type="button" class="principal" data-cerrar>Cerrar</button>
+    </div>
+    <label for="editor-texto">Texto</label>
+    <p id="editor-nota" class="nota"></p>
+    <textarea id="editor-texto" aria-describedby="editor-nota"></textarea>
+    <div id="campo-hashtags">
+      <label for="editor-hashtags">Hashtags</label>
+      <input type="text" id="editor-hashtags" placeholder="#umbral" autocapitalize="none" autocomplete="off">
+    </div>
+    <label for="editor-estado">Estado</label>
+    <div class="estado"><select id="editor-estado"></select></div>
+    <label for="editor-pilar">Pilar</label>
+    <select id="editor-pilar"></select>
+    <p class="nota">Los cambios se guardan solos.</p>
+    <button type="button" id="borrar" class="ancho"></button>
+  </dialog>
+
+  <dialog id="pegar" aria-labelledby="pegar-titulo">
+    <h2 id="pegar-titulo">Pegar varias frases</h2>
+    <label for="pegar-texto">Pega mensajes de WhatsApp o deja un renglón vacío entre una frase y otra</label>
+    <textarea id="pegar-texto" rows="7"></textarea>
+    <p id="pegar-nota" class="nota" aria-live="polite"></p>
+    <ol id="pegar-previa"></ol>
+    <div class="fila">
+      <button type="button" data-cerrar>Cancelar</button>
+      <button type="button" id="pegar-guardar" class="principal" disabled>Guardar</button>
+    </div>
+  </dialog>
+
+  <dialog id="respaldo" aria-labelledby="respaldo-titulo">
+    <h2 id="respaldo-titulo">Respaldo</h2>
+    <p>Tus textos están solo en este aparato. Descarga una copia y guárdala en otro lugar, como Drive.</p>
+    <p id="respaldo-fecha"></p>
+    <button type="button" id="descargar" class="principal ancho">Descargar respaldo</button>
+    <button type="button" id="elegir" class="ancho">Recuperar un respaldo</button>
+    <input type="file" id="archivo" aria-label="Archivo de respaldo" hidden>
+    <button type="button" class="discreto ancho" data-cerrar>Cerrar</button>
+  </dialog>
+
+  <dialog id="confirmar" aria-labelledby="confirmar-titulo">
+    <h2 id="confirmar-titulo"></h2>
+    <p id="confirmar-texto"></p>
+    <div class="fila">
+      <button type="button" data-cerrar>Cancelar</button>
+      <button type="button" id="confirmar-si" class="principal"></button>
+    </div>
+  </dialog>
+
+  <div id="aviso" role="status" popover="manual"></div>
+  <script src="app.js"></script>
+</body>
+</html>
